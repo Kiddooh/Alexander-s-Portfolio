@@ -1184,6 +1184,111 @@
             justify-content: space-between;
         }
         
+        /* Clickable Cards & Detail Pages */
+        .blog-card, .portfolio-item, .service-card {
+            cursor: pointer;
+        }
+        
+        .portfolio-overlay {
+            height: 200px;
+        }
+        
+        .portfolio-info p, .service-price {
+            margin-bottom: 12px;
+        }
+        
+        .contact-details a {
+            color: inherit;
+        }
+        
+        .detail-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background-color: var(--bg-color);
+            border-radius: 10px;
+        }
+        
+        .detail-facts small {
+            display: block;
+            opacity: 0.75;
+        }
+        
+        .related-links h3 {
+            margin-bottom: 10px;
+        }
+        
+        .related-links .blog-link {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .blog-post-content h3 {
+            margin: 25px 0 8px;
+        }
+        
+        .blog-post-content .resume-place {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        /* Blog Post Extras */
+        .blog-post-page {
+            padding-bottom: 80px;
+        }
+        
+        .blog-post-back {
+            margin-bottom: 25px;
+        }
+        
+        .blog-post-title {
+            line-height: 1.25;
+        }
+        
+        .blog-post-content code {
+            background-color: var(--light);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .blog-post-content blockquote {
+            color: var(--text-color);
+        }
+        
+        .blog-post-cta {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .blog-post-cta p {
+            margin-bottom: 15px;
+        }
+        
+        .dark-mode .blog-link:not(:hover) {
+            color: var(--primary);
+        }
+        
+        .dark-mode .blog-post-meta,
+        .dark-mode .blog-post-navigation small {
+            color: #bdc3c7;
+        }
+        
+        .blog-post-navigation {
+            gap: 30px;
+        }
+        
+        .blog-post-navigation small {
+            display: block;
+            font-weight: 400;
+            color: var(--gray);
+        }
+        
+        .blog-post-navigation .next-post {
+            text-align: right;
+            justify-content: flex-end;
+        }
+        
         /* Loading Spinner */
         .loading-spinner {
             border: 3px solid #f3f3f3;
@@ -1605,7 +1710,7 @@
     <!-- Header -->
     <header>
         <div class="container header-container">
-            <a href="#" class="logo">Alexander<span>Kathanzu</span></a>
+            <a href="#home" class="logo page-link" data-page="home">Alexander<span>Kathanzu</span></a>
             <nav>
                 <div class="mobile-menu">
                     <i class="fas fa-bars"></i>
@@ -1714,7 +1819,7 @@
                             <div class="skill">Laptop Repair & Optimization</div>
                         </div>
                         
-                        <a href="#" class="btn download-cv" style="margin-top: 30px;">Download Resume</a>
+                        <a href="#resume" class="btn page-link" data-page="resume" style="margin-top: 30px;">View My Resume</a>
                         <a href="#about" class="btn btn-outline nav-link" data-page="about" style="margin-top: 30px; margin-left: 15px;">Learn More About Me</a>
                     </div>
                 </div>
@@ -1818,7 +1923,7 @@
                     </div>
                 </div>
                 
-                <h3 style="text-align: center; margin-top: 50px;">Services & Pricing</h3>
+                <h3 id="services" style="text-align: center; margin-top: 50px;">Services & Pricing</h3>
                 <div class="services-grid stagger-animation">
                     <div class="service-card enhanced-card">
                         <div class="service-icon">
@@ -1827,6 +1932,7 @@
                         <h3>Web Development</h3>
                         <p>Custom websites and web applications built with modern technologies.</p>
                         <div class="service-price">From $500</div>
+                        <a href="#service-web-development" class="blog-link page-link" data-page="service-web-development">Learn More <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="service-card enhanced-card">
                         <div class="service-icon">
@@ -1835,6 +1941,7 @@
                         <h3>Digital Marketing</h3>
                         <p>SEO, social media management, and online advertising strategies.</p>
                         <div class="service-price">From $300</div>
+                        <a href="#service-digital-marketing" class="blog-link page-link" data-page="service-digital-marketing">Learn More <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="service-card enhanced-card">
                         <div class="service-icon">
@@ -1843,6 +1950,7 @@
                         <h3>Graphic Design</h3>
                         <p>Creative design solutions including logos and marketing materials.</p>
                         <div class="service-price">From $200</div>
+                        <a href="#service-graphic-design" class="blog-link page-link" data-page="service-graphic-design">Learn More <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="service-card enhanced-card">
                         <div class="service-icon">
@@ -1851,6 +1959,7 @@
                         <h3>Tech Repair</h3>
                         <p>Professional phone and laptop repair services with quick turnaround.</p>
                         <div class="service-price">From $50</div>
+                        <a href="#service-tech-repair" class="blog-link page-link" data-page="service-tech-repair">Learn More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1902,11 +2011,12 @@
                         <div class="portfolio-info">
                             <h3>E-commerce Website</h3>
                             <p>Fully responsive online store built with WordPress and WooCommerce.</p>
+                            <a href="#project-ecommerce-website" class="blog-link page-link" data-page="project-1">View Project <i class="fas fa-arrow-right"></i></a>
                         </div>
                         <div class="portfolio-overlay">
                             <div class="portfolio-links">
-                                <a href="#" class="portfolio-link view-project" data-project="1"><i class="fas fa-eye"></i></a>
-                                <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#project-ecommerce-website" class="portfolio-link page-link" data-page="project-1" title="View project" aria-label="View project: E-commerce Website"><i class="fas fa-eye"></i></a>
+                                <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: E-commerce Website" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1917,11 +2027,12 @@
                         <div class="portfolio-info">
                             <h3>Digital Marketing Campaign</h3>
                             <p>Comprehensive SEO and social media strategy for a local business.</p>
+                            <a href="#project-digital-marketing-campaign" class="blog-link page-link" data-page="project-2">View Project <i class="fas fa-arrow-right"></i></a>
                         </div>
                         <div class="portfolio-overlay">
                             <div class="portfolio-links">
-                                <a href="#" class="portfolio-link view-project" data-project="2"><i class="fas fa-eye"></i></a>
-                                <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#project-digital-marketing-campaign" class="portfolio-link page-link" data-page="project-2" title="View project" aria-label="View project: Digital Marketing Campaign"><i class="fas fa-eye"></i></a>
+                                <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Digital Marketing Campaign" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1932,11 +2043,12 @@
                         <div class="portfolio-info">
                             <h3>Corporate Branding</h3>
                             <p>Complete brand identity design including logo and marketing materials.</p>
+                            <a href="#project-corporate-branding" class="blog-link page-link" data-page="project-3">View Project <i class="fas fa-arrow-right"></i></a>
                         </div>
                         <div class="portfolio-overlay">
                             <div class="portfolio-links">
-                                <a href="#" class="portfolio-link view-project" data-project="3"><i class="fas fa-eye"></i></a>
-                                <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#project-corporate-branding" class="portfolio-link page-link" data-page="project-3" title="View project" aria-label="View project: Corporate Branding"><i class="fas fa-eye"></i></a>
+                                <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Corporate Branding" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1948,7 +2060,7 @@
         </section>
 
         <!-- Resume Section -->
-        <section class="resume">
+        <section class="resume" id="resume-section">
             <div class="container">
                 <h2 class="section-title">Experience & Education</h2>
                 <div class="resume-container">
@@ -1999,7 +2111,8 @@
                     </div>
                 </div>
                 <div class="resume-download">
-                    <a href="#" class="btn download-cv">Download Full Resume</a>
+                    <a href="#resume" class="btn page-link" data-page="resume">View Full Resume</a>
+                    <a href="Alexander_Nzioka_CV_2026.pdf" class="btn btn-outline" download style="margin-left: 15px;">Download PDF</a>
                 </div>
             </div>
         </section>
@@ -2080,7 +2193,7 @@
                             </div>
                             <h3>Top Web Development Trends in 2023</h3>
                             <p class="blog-excerpt">Explore the latest technologies and approaches that are shaping the future of web development.</p>
-                            <a href="#" class="blog-link read-more" data-post="1">Read More <i class="fas fa-arrow-right"></i></a>
+                            <a href="#post-web-development-trends-2023" class="blog-link read-more" data-post="1">Read More <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="blog-card">
@@ -2094,7 +2207,7 @@
                             </div>
                             <h3>SEO Strategies for Small Businesses</h3>
                             <p class="blog-excerpt">Learn how small businesses can compete with larger companies through effective SEO techniques.</p>
-                            <a href="#" class="blog-link read-more" data-post="2">Read More <i class="fas fa-arrow-right"></i></a>
+                            <a href="#post-seo-strategies-small-businesses" class="blog-link read-more" data-post="2">Read More <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="blog-card">
@@ -2108,7 +2221,7 @@
                             </div>
                             <h3>Common Phone Repair Issues and Solutions</h3>
                             <p class="blog-excerpt">A guide to troubleshooting and fixing the most common smartphone problems.</p>
-                            <a href="#" class="blog-link read-more" data-post="3">Read More <i class="fas fa-arrow-right"></i></a>
+                            <a href="#post-common-phone-repair-issues" class="blog-link read-more" data-post="3">Read More <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2128,8 +2241,8 @@
                         <p>I'm always interested in new opportunities and challenges. Whether you need a website, digital marketing strategy, or technical support, I'd love to hear from you.</p>
                         
                         <div class="contact-details" style="margin-top: 30px;">
-                            <p><i class="fas fa-phone"></i> +254 746 008 802</p>
-                            <p><i class="fas fa-envelope"></i> anzioka275@gmail.com</p>
+                            <p><i class="fas fa-phone"></i> <a href="tel:+254746008802">+254 746 008 802</a></p>
+                            <p><i class="fas fa-envelope"></i> <a href="mailto:anzioka275@gmail.com">anzioka275@gmail.com</a></p>
                             <p><i class="fas fa-map-marker-alt"></i> Nairobi City, Kenya 00100</p>
                         </div>
                         
@@ -2282,11 +2395,12 @@
                     <div class="portfolio-info">
                         <h3>E-commerce Website</h3>
                         <p>Fully responsive online store built with WordPress and WooCommerce.</p>
+                        <a href="#project-ecommerce-website" class="blog-link page-link" data-page="project-1">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="1"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-ecommerce-website" class="portfolio-link page-link" data-page="project-1" title="View project" aria-label="View project: E-commerce Website"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: E-commerce Website" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2297,11 +2411,12 @@
                     <div class="portfolio-info">
                         <h3>Digital Marketing Campaign</h3>
                         <p>Comprehensive SEO and social media strategy for a local business.</p>
+                        <a href="#project-digital-marketing-campaign" class="blog-link page-link" data-page="project-2">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="2"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-digital-marketing-campaign" class="portfolio-link page-link" data-page="project-2" title="View project" aria-label="View project: Digital Marketing Campaign"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Digital Marketing Campaign" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2312,11 +2427,12 @@
                     <div class="portfolio-info">
                         <h3>Corporate Branding</h3>
                         <p>Complete brand identity design including logo and marketing materials.</p>
+                        <a href="#project-corporate-branding" class="blog-link page-link" data-page="project-3">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="3"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-corporate-branding" class="portfolio-link page-link" data-page="project-3" title="View project" aria-label="View project: Corporate Branding"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Corporate Branding" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2327,11 +2443,12 @@
                     <div class="portfolio-info">
                         <h3>Laptop Repair Service</h3>
                         <p>Professional Laptop repair and maintenance services for various models.</p>
+                        <a href="#project-laptop-repair-service" class="blog-link page-link" data-page="project-4">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="4"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-laptop-repair-service" class="portfolio-link page-link" data-page="project-4" title="View project" aria-label="View project: Laptop Repair Service"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Laptop Repair Service" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2342,11 +2459,12 @@
                     <div class="portfolio-info">
                         <h3>Portfolio Website</h3>
                         <p>Custom portfolio website for a freelance photographer.</p>
+                        <a href="#project-portfolio-website" class="blog-link page-link" data-page="project-5">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="5"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-portfolio-website" class="portfolio-link page-link" data-page="project-5" title="View project" aria-label="View project: Portfolio Website"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Portfolio Website" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2357,11 +2475,12 @@
                     <div class="portfolio-info">
                         <h3>Marketing Materials</h3>
                         <p>Brochures, flyers, and social media graphics for a startup.</p>
+                        <a href="#project-marketing-materials" class="blog-link page-link" data-page="project-6">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="portfolio-overlay">
                         <div class="portfolio-links">
-                            <a href="#" class="portfolio-link view-project" data-project="6"><i class="fas fa-eye"></i></a>
-                            <a href="#" class="portfolio-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#project-marketing-materials" class="portfolio-link page-link" data-page="project-6" title="View project" aria-label="View project: Marketing Materials"><i class="fas fa-eye"></i></a>
+                            <a href="#contact" class="portfolio-link page-link" data-page="contact" data-subject="Project like: Marketing Materials" title="Ask about this project" aria-label="Ask about this project"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2385,7 +2504,7 @@
                         </div>
                         <h3>Top Web Development Trends in 2023</h3>
                         <p class="blog-excerpt">Explore the latest technologies and approaches that are shaping the future of web development.</p>
-                        <a href="#" class="blog-link read-more" data-post="1">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-web-development-trends-2023" class="blog-link read-more" data-post="1">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="blog-card">
@@ -2399,7 +2518,7 @@
                         </div>
                         <h3>SEO Strategies for Small Businesses</h3>
                         <p class="blog-excerpt">Learn how small businesses can compete with larger companies through effective SEO techniques.</p>
-                        <a href="#" class="blog-link read-more" data-post="2">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-seo-strategies-small-businesses" class="blog-link read-more" data-post="2">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="blog-card">
@@ -2413,7 +2532,7 @@
                         </div>
                         <h3>Common Phone Repair Issues and Solutions</h3>
                         <p class="blog-excerpt">A guide to troubleshooting and fixing the most common smartphone problems.</p>
-                        <a href="#" class="blog-link read-more" data-post="3">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-common-phone-repair-issues" class="blog-link read-more" data-post="3">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="blog-card">
@@ -2427,7 +2546,7 @@
                         </div>
                         <h3>WordPress vs Wix: Which is Better for Your Business?</h3>
                         <p class="blog-excerpt">A comprehensive comparison of two popular website building platforms.</p>
-                        <a href="#" class="blog-link read-more" data-post="4">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-wordpress-vs-wix" class="blog-link read-more" data-post="4">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="blog-card">
@@ -2441,7 +2560,7 @@
                         </div>
                         <h3>Essential Tools for Digital Marketers</h3>
                         <p class="blog-excerpt">Discover the must-have tools for effective digital marketing campaigns.</p>
-                        <a href="#" class="blog-link read-more" data-post="5">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-digital-marketing-tools" class="blog-link read-more" data-post="5">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="blog-card">
@@ -2455,10 +2574,1033 @@
                         </div>
                         <h3>Laptop Maintenance Tips for Longevity</h3>
                         <p class="blog-excerpt">Simple practices to extend the life of your laptop and prevent common issues.</p>
-                        <a href="#" class="blog-link read-more" data-post="6">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="#post-laptop-maintenance-tips" class="blog-link read-more" data-post="6">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Blog Post Pages -->
+    <!-- Blog Post 1: Top Web Development Trends in 2023 -->
+    <div id="post-1-page" class="page-container blog-post-page" data-section="blog" data-slug="post-web-development-trends-2023" data-title="Top Web Development Trends in 2023">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Top Web Development Trends in 2023</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> June 15, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="images/11772ca4-af1a-4763-9014-4badf6cd0576.jfif" alt="Top Web Development Trends in 2023" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>Web development moves quickly, but not every new tool deserves your time. These are the changes in 2023 that make a practical difference to how websites are built, and to how they feel for the people using them.</p>
+                    <h2>1. AI-assisted coding</h2>
+                    <p>Tools such as GitHub Copilot and ChatGPT have become part of many developers' daily work. They are useful for repetitive code, explaining an unfamiliar error, or producing a first draft of a function.</p>
+                    <p>They also make confident mistakes. Treat the output like code from a junior teammate: read it, test it, and don't ship anything you can't explain.</p>
+                    <h2>2. CSS is doing more of the work</h2>
+                    <p>Layouts that once needed JavaScript or a framework can now be written in plain CSS:</p>
+                    <ul>
+                    <li><strong>Container queries</strong> let a component respond to the space it sits in, not just the width of the screen.</li>
+                    <li><strong>The <code>:has()</code> selector</strong> lets you style an element based on what it contains. Check browser support before relying on it.</li>
+                    <li><strong>Grid and custom properties</strong> make responsive layouts and dark mode much simpler to maintain.</li>
+                    </ul>
+                    <h2>3. Speed as a feature</h2>
+                    <p>Google's Core Web Vitals measure how fast a page loads, how stable it is, and how quickly it responds. Google has announced that a new responsiveness metric, Interaction to Next Paint (INP), will replace First Input Delay in March 2024, so slow JavaScript will be harder to hide.</p>
+                    <p>The biggest wins are usually simple: compress images, load fewer scripts, and remove plugins you don't use.</p>
+                    <h2>4. Rendering on the server again</h2>
+                    <p>Frameworks such as Next.js, Nuxt, SvelteKit and Astro send ready-made HTML to the browser instead of asking the visitor's phone to build the page. That helps most on slower connections and budget devices.</p>
+                    <h2>5. Accessibility from the start</h2>
+                    <p>Good contrast, keyboard navigation, form labels and image descriptions help everyone, not only people using assistive technology. They cost very little when planned early and a lot when added at the end.</p>
+                    <blockquote>The best trend to follow is the one that makes your site faster, clearer or easier to use.</blockquote>
+                    <h2>Where to start</h2>
+                    <p>If you own a website, begin with speed and accessibility, because your visitors will notice both. If you are a developer, spend a weekend with container queries and one server-rendered framework. You will learn more from one small finished project than from ten tutorials.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">Web Development</span>
+                        <span class="blog-post-tag">CSS</span>
+                        <span class="blog-post-tag">Performance</span>
+                        <span class="blog-post-tag">AI</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <span></span>
+                        <a href="#post-seo-strategies-small-businesses" class="blog-link read-more next-post" data-post="2"><span><small>Next</small>SEO Strategies for Small Businesses</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Blog Post 2: SEO Strategies for Small Businesses -->
+    <div id="post-2-page" class="page-container blog-post-page" data-section="blog" data-slug="post-seo-strategies-small-businesses" data-title="SEO Strategies for Small Businesses">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">SEO Strategies for Small Businesses</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> May 28, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="images/nbzzn.jpg" alt="SEO Strategies for Small Businesses" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>A small business rarely beats a national brand on a broad search like "furniture". It can absolutely win "custom office desks in Westlands". Good SEO for a small business means choosing the searches you can win and answering them better than anyone else.</p>
+                    <h2>1. Set up your Google Business Profile</h2>
+                    <p>If you serve customers in a specific area, start here. The profile is free, and it is what puts you on Google Maps and in local results.</p>
+                    <ul>
+                    <li>Choose the most accurate category for your business.</li>
+                    <li>Add your opening hours, phone number, service area and real photos.</li>
+                    <li>Keep your name, address and phone number identical everywhere online.</li>
+                    </ul>
+                    <h2>2. Target specific searches</h2>
+                    <p>Longer phrases bring fewer visitors, but those visitors know what they want. Write down the questions customers ask you on the phone or on WhatsApp. Each one is a possible page or article.</p>
+                    <h2>3. Give every service its own page</h2>
+                    <p>One page listing ten services struggles to rank for any of them. A separate page for each service gives you room to explain what is included, who it is for, how it works and how to get in touch.</p>
+                    <h2>4. Get the on-page basics right</h2>
+                    <ol>
+                    <li>Write a unique, descriptive title for each page.</li>
+                    <li>Use one clear main heading, then subheadings that follow a logical order.</li>
+                    <li>Describe your images with alt text.</li>
+                    <li>Link related pages to each other.</li>
+                    <li>Make sure the site loads quickly and works well on a phone.</li>
+                    </ol>
+                    <h2>5. Ask for reviews</h2>
+                    <p>Reviews help customers trust you and can support your local visibility. Ask soon after a job goes well, send a direct link, and reply to every review, including the critical ones. Never buy or invent reviews: it breaks Google's rules and damages trust.</p>
+                    <h2>6. Measure what matters</h2>
+                    <p>Google Search Console is free and shows which searches bring people to your site. Look for pages sitting just below the top results, because improving those is often quicker than starting from nothing.</p>
+                    <blockquote>SEO is slow at first. Expect to wait months, not days, and be careful of anyone who guarantees you the number one spot.</blockquote>
+                    <h2>Your first week</h2>
+                    <p>Complete your Business Profile, connect Search Console, rewrite the titles on your main pages, and ask three happy customers for a review. That is a stronger start than most competitors will make.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">SEO</span>
+                        <span class="blog-post-tag">Small Business</span>
+                        <span class="blog-post-tag">Local Search</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <a href="#post-web-development-trends-2023" class="blog-link read-more" data-post="1"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Top Web Development Trends in 2023</span></a>
+                        <a href="#post-common-phone-repair-issues" class="blog-link read-more next-post" data-post="3"><span><small>Next</small>Common Phone Repair Issues and Solutions</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Blog Post 3: Common Phone Repair Issues and Solutions -->
+    <div id="post-3-page" class="page-container blog-post-page" data-section="blog" data-slug="post-common-phone-repair-issues" data-title="Common Phone Repair Issues and Solutions">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Common Phone Repair Issues and Solutions</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> April 12, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="images/,mhnb.jpg" alt="Common Phone Repair Issues and Solutions" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>Many phone problems look worse than they are, and some can be solved at home in a few minutes. Others get more expensive, or dangerous, if you keep trying. Here is how to tell the difference.</p>
+                    <blockquote><strong>Safety first:</strong> if the battery is swollen, the screen or back is lifting, or the phone is very hot or smells of chemicals, stop using it. Do not charge, press or puncture it. Keep it away from anything flammable and take it to a technician.</blockquote>
+                    <h2>1. The battery drains too fast</h2>
+                    <p>Open the battery settings and see which apps use the most power. Lower the brightness, limit background activity and install pending updates. If the phone is a few years old and still dies early or shuts off with charge remaining, the battery is probably worn and needs replacing.</p>
+                    <h2>2. The phone won't charge</h2>
+                    <ol>
+                    <li>Try a different cable, charger and wall socket.</li>
+                    <li>Switch the phone off and look into the port with a light. Pocket lint is a very common cause.</li>
+                    <li>Loosen debris gently with a dry wooden or plastic toothpick. Never use metal.</li>
+                    <li>If the cable still feels loose or only works at an angle, the port may need repair.</li>
+                    </ol>
+                    <h2>3. A cracked or unresponsive screen</h2>
+                    <p>If only the glass is cracked, back up your data now while touch still works, and cover the cracks with tape or a screen protector to avoid cuts. Lines, black patches or areas that ignore touch usually mean the display itself needs replacing.</p>
+                    <h2>4. Water damage</h2>
+                    <ul>
+                    <li>Switch the phone off immediately and leave it off.</li>
+                    <li>Do not charge it, and do not use a hair dryer.</li>
+                    <li>Remove the case, SIM and memory card, then dry the outside.</li>
+                    <li>Skip the rice. It doesn't draw water out from inside the phone, and dust or grains can get into the port.</li>
+                    <li>Have it opened and cleaned as soon as possible. Corrosion continues even after the phone seems dry.</li>
+                    </ul>
+                    <h2>5. Slow performance and freezing</h2>
+                    <p>Restart the phone, then check storage. Phones slow down when they are nearly full, so clear old videos and unused apps. If that fails, back everything up and try a factory reset. Make sure you know your account password first, or you could be locked out afterwards.</p>
+                    <h2>6. Overheating</h2>
+                    <p>Take the phone out of direct sunlight, remove the case and stop gaming while charging. If it runs hot while idle, look for a misbehaving app or a failing battery.</p>
+                    <h2>When to see a technician</h2>
+                    <p>Get help for swollen batteries, liquid damage, damaged ports and any repair that means opening the phone. Before handing it over, back up your data, ask for a quote, and ask whether the parts and labour carry a warranty.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">Phone Repair</span>
+                        <span class="blog-post-tag">Troubleshooting</span>
+                        <span class="blog-post-tag">Hardware</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <a href="#post-seo-strategies-small-businesses" class="blog-link read-more" data-post="2"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>SEO Strategies for Small Businesses</span></a>
+                        <a href="#post-wordpress-vs-wix" class="blog-link read-more next-post" data-post="4"><span><small>Next</small>WordPress vs Wix: Which is Better for Your Business?</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Blog Post 4: WordPress vs Wix: Which is Better for Your Business? -->
+    <div id="post-4-page" class="page-container blog-post-page" data-section="blog" data-slug="post-wordpress-vs-wix" data-title="WordPress vs Wix: Which is Better for Your Business?">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">WordPress vs Wix: Which is Better for Your Business?</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> March 22, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="images/wordpress vs wix which one is better _.jfif" alt="WordPress vs Wix: Which is Better for Your Business?" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>WordPress and Wix can both give you a professional website. The better choice depends on how much control you want, and how much maintenance you are willing to handle.</p>
+                    <p>In this article, "WordPress" means the self-hosted software from WordPress.org, not the hosted WordPress.com service.</p>
+                    <h2>The short answer</h2>
+                    <ul>
+                    <li><strong>Choose Wix</strong> if you want a simple site online quickly and would rather not think about hosting or updates.</li>
+                    <li><strong>Choose WordPress</strong> if you expect the site to grow, need custom features, or want full ownership of it.</li>
+                    </ul>
+                    <h2>Ease of use</h2>
+                    <p>Wix is easier for beginners. You drag elements onto the page, and hosting and security are handled for you. WordPress takes longer to learn because you also deal with hosting, themes and plugins, though editors such as Elementor make the design side more visual.</p>
+                    <h2>Design and features</h2>
+                    <p>Wix has polished templates and an app market, but you work within what the platform allows. You also can't swap the template on a finished site, so choose carefully. WordPress has thousands of themes and plugins, and a developer can change practically anything.</p>
+                    <h2>Cost</h2>
+                    <p>Wix charges a predictable subscription, and you need a paid plan to connect your own domain. The WordPress software is free, but you pay for hosting, a domain and possibly premium themes, plugins or a developer. Compare the total for two or three years, not just the first month.</p>
+                    <h2>SEO</h2>
+                    <p>Both can rank well. Wix covers the essentials, while WordPress offers finer control through plugins such as Yoast SEO or Rank Math. Your content, speed and structure matter far more than the platform.</p>
+                    <h2>Online stores</h2>
+                    <p>Wix works well for a small catalogue. WordPress with WooCommerce suits stores that need custom checkout, unusual shipping rules or a wider choice of payment options. Before you commit to either, confirm it supports the payment methods your customers use, such as M-Pesa.</p>
+                    <h2>Maintenance and ownership</h2>
+                    <p>With Wix, maintenance is mostly done for you, but moving away later generally means rebuilding the site. With WordPress, you can move to another host whenever you like, but updates, backups and security are your responsibility.</p>
+                    <blockquote>Wix trades control for convenience. WordPress trades convenience for control.</blockquote>
+                    <h2>How to decide</h2>
+                    <p>Think about the website you will need in three years, not only the one you need this month. A small portfolio or event page is a comfortable fit for Wix. A growing store, a content-heavy site or anything with custom features is usually better on WordPress.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">WordPress</span>
+                        <span class="blog-post-tag">Wix</span>
+                        <span class="blog-post-tag">Website Builders</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <a href="#post-common-phone-repair-issues" class="blog-link read-more" data-post="3"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Common Phone Repair Issues and Solutions</span></a>
+                        <a href="#post-digital-marketing-tools" class="blog-link read-more next-post" data-post="5"><span><small>Next</small>Essential Tools for Digital Marketers</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Blog Post 5: Essential Tools for Digital Marketers -->
+    <div id="post-5-page" class="page-container blog-post-page" data-section="blog" data-slug="post-digital-marketing-tools" data-title="Essential Tools for Digital Marketers">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Essential Tools for Digital Marketers</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> February 18, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="build/987gvc.jpg" alt="Essential Tools for Digital Marketers" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>You don't need twenty subscriptions to market a business well. You need one reliable tool for each important job, and the habit of using it. Everything below has a free version or is free to start with.</p>
+                    <h2>1. Analytics: Google Analytics 4</h2>
+                    <p>Analytics tells you where visitors come from and what they do next. If you still use Universal Analytics, move soon: Google stops processing data in standard properties on July 1, 2023. Setting up GA4 now gives you some history to compare against.</p>
+                    <h2>2. Search: Search Console and Keyword Planner</h2>
+                    <p>Search Console shows the searches your site already appears for. Keyword Planner, inside Google Ads, helps you find new ideas. Paid tools such as Ahrefs and Semrush go deeper, but most small businesses can wait before paying for them.</p>
+                    <h2>3. Design: Canva</h2>
+                    <p>Canva makes it easy to produce social posts, flyers and simple videos. Save your colours, fonts and logo, and build a few templates so everything you publish looks like it came from the same brand.</p>
+                    <h2>4. Social media: Meta Business Suite and Buffer</h2>
+                    <p>Meta Business Suite schedules posts and manages messages for Facebook and Instagram at no cost. Buffer is useful when you post to several other networks too. Planning a week at a time is far easier than searching for an idea every morning.</p>
+                    <h2>5. Email: Mailchimp or Brevo</h2>
+                    <p>Social platforms can change their algorithm overnight, but your email list belongs to you. Start with a simple welcome message and one useful email a month. Only email people who have agreed to hear from you, and make unsubscribing easy.</p>
+                    <h2>6. Organisation: Trello or Notion</h2>
+                    <p>A basic board with "Ideas", "In progress", "Scheduled" and "Published" is enough to keep a content plan moving.</p>
+                    <h2>7. Writing: ChatGPT and Grammarly</h2>
+                    <p>AI tools can help with outlines, headline ideas and proofreading. Check every fact and rewrite the result in your own voice, because generic content is easy to ignore.</p>
+                    <blockquote>A tool is only essential if it helps you make a decision or saves you time every week.</blockquote>
+                    <h2>A simple starter kit</h2>
+                    <ol>
+                    <li>Google Analytics 4 and Search Console to measure</li>
+                    <li>Canva to create</li>
+                    <li>Meta Business Suite to publish</li>
+                    <li>One email tool to stay in touch</li>
+                    </ol>
+                    <p>Use these consistently for three months before adding anything else. By then you will know exactly what is missing.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">Digital Marketing</span>
+                        <span class="blog-post-tag">Tools</span>
+                        <span class="blog-post-tag">Analytics</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <a href="#post-wordpress-vs-wix" class="blog-link read-more" data-post="4"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>WordPress vs Wix: Which is Better for Your Business?</span></a>
+                        <a href="#post-laptop-maintenance-tips" class="blog-link read-more next-post" data-post="6"><span><small>Next</small>Laptop Maintenance Tips for Longevity</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Blog Post 6: Laptop Maintenance Tips for Longevity -->
+    <div id="post-6-page" class="page-container blog-post-page" data-section="blog" data-slug="post-laptop-maintenance-tips" data-title="Laptop Maintenance Tips for Longevity">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#blog" class="blog-link nav-link blog-post-back" data-page="blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Laptop Maintenance Tips for Longevity</h1>
+                    <div class="blog-post-meta">
+                        <span><i class="far fa-user"></i> Alexander Kathanzu</span>
+                        <span><i class="far fa-calendar"></i> January 5, 2023</span>
+                        <span><i class="far fa-clock"></i> 2 min read</span>
+                    </div>
+                </div>
+                <img src="images/mnh.jpg" alt="Laptop Maintenance Tips for Longevity" class="blog-post-image">
+                <div class="blog-post-content">
+                    <p>Laptops often fail early because of heat, dust, drops and spills, and most of that is preventable. A few small habits can add years to a machine and save you from losing important files.</p>
+                    <h2>1. Keep it cool</h2>
+                    <p>Heat wears out batteries and other components. Use your laptop on a hard, flat surface so air can reach the vents. Beds, pillows and blankets block the airflow. If the fan is always loud or the base gets very hot, it is probably time for a clean.</p>
+                    <h2>2. Clean it regularly</h2>
+                    <ul>
+                    <li>Shut the laptop down and unplug it first.</li>
+                    <li>Use short bursts of compressed air on the vents and keyboard, keeping the can upright.</li>
+                    <li>Wipe the screen with a slightly damp microfibre cloth. Never spray liquid directly onto it.</li>
+                    <li>Have the inside cleaned by a technician if it is dusty or overheating.</li>
+                    </ul>
+                    <h2>3. Look after the battery</h2>
+                    <p>Lithium batteries age faster when they are hot, or kept at completely full or empty for long periods. Staying between roughly 20% and 80% is a good everyday target. If you are usually plugged in, check whether your laptop has a charge limit setting.</p>
+                    <blockquote><strong>Warning:</strong> if the trackpad or case starts to bulge, the battery may be swollen. Switch the laptop off, unplug it and have the battery replaced by a professional. Do not press on it or puncture it.</blockquote>
+                    <h2>4. Protect it from power problems</h2>
+                    <p>Power surges can damage a charger or motherboard. Use a surge protector, unplug during storms and outages, and use a charger that matches your laptop's specifications.</p>
+                    <h2>5. Keep the software healthy</h2>
+                    <ul>
+                    <li>Install system and security updates.</li>
+                    <li>Remove programs you no longer use, and stop unnecessary ones from opening at startup.</li>
+                    <li>Leave some storage free, ideally around 15 to 20%.</li>
+                    <li>Keep your antivirus on and avoid cracked software, which is a common source of malware.</li>
+                    </ul>
+                    <h2>6. Back up your files</h2>
+                    <p>Any drive can fail without warning. Keep one copy on an external drive and another in the cloud, and test now and then that you can open them.</p>
+                    <h2>7. Handle it with care</h2>
+                    <p>Lift the laptop by its base, not the screen. Close the lid gently after checking there is nothing on the keyboard, carry it in a padded sleeve, and keep drinks at a distance. If you do spill something, switch off immediately, unplug it, and have it checked before turning it on again.</p>
+                    <h2>A simple routine</h2>
+                    <ol>
+                    <li><strong>Weekly:</strong> restart, install updates, back up your files.</li>
+                    <li><strong>Monthly:</strong> wipe it down, clear the vents, remove unused programs.</li>
+                    <li><strong>Yearly:</strong> check battery health and have the inside cleaned if needed.</li>
+                    </ol>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-tags">
+                        <span class="blog-post-tag">Laptop Care</span>
+                        <span class="blog-post-tag">Maintenance</span>
+                        <span class="blog-post-tag">Hardware</span>
+                    </div>
+                    <div class="blog-post-cta">
+                        <p>Need a hand with this? I'm happy to help.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get in Touch</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                        <a href="#post-digital-marketing-tools" class="blog-link read-more" data-post="5"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Essential Tools for Digital Marketers</span></a>
+                        <span></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Project, Service and Resume Pages -->
+    <!-- E-commerce Website -->
+    <div id="project-1-page" class="page-container blog-post-page" data-slug="project-ecommerce-website" data-section="portfolio" data-title="E-commerce Website">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">E-commerce Website</h1>
+                    <p>Fully responsive online store built with WordPress and WooCommerce.</p>
+                </div>
+                <img src="images/Website Design 🌐 Plants Shop.jfif" alt="E-commerce Website" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Web Development</strong></div>
+                    <div><small>Built with</small><strong>WordPress, WooCommerce</strong></div>
+                    <div><small>Works on</small><strong>Phone, tablet, desktop</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>This project is an online store where customers can browse products, add them to a cart and check out from any device. It runs on WordPress and WooCommerce, so the owner can manage products and orders without touching code.</p>
+                    <h2>What the store needs to do</h2>
+                    <ul>
+                    <li>Make products easy to find, with clear categories and search</li>
+                    <li>Keep the path from product to checkout short</li>
+                    <li>Work comfortably on a phone</li>
+                    <li>Let the owner update prices, stock and photos themselves</li>
+                    </ul>
+                    <h2>How I approach it</h2>
+                    <ol>
+                    <li><strong>Plan:</strong> map the categories, pages and checkout steps before any design starts.</li>
+                    <li><strong>Design:</strong> customise the theme to match the brand, starting with the mobile layout.</li>
+                    <li><strong>Build:</strong> set up WooCommerce, products, shipping and payment options.</li>
+                    <li><strong>Optimise:</strong> compress images, add caching and set page titles and descriptions for search.</li>
+                    <li><strong>Hand over:</strong> test orders from start to finish and show the owner how to run the store.</li>
+                    </ol>
+                    <h2>Key features</h2>
+                    <ul>
+                    <li>Responsive product grid and product pages</li>
+                    <li>Shopping cart and checkout</li>
+                    <li>Order and stock management</li>
+                    <li>Search-friendly page structure</li>
+                    </ul>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-web-development" class="blog-link page-link" data-page="service-web-development">Web Development service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: E-commerce Website">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <span></span>
+                    <a href="#project-digital-marketing-campaign" class="blog-link next-post page-link" data-page="project-2"><span><small>Next</small>Digital Marketing Campaign</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Digital Marketing Campaign -->
+    <div id="project-2-page" class="page-container blog-post-page" data-slug="project-digital-marketing-campaign" data-section="portfolio" data-title="Digital Marketing Campaign">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Digital Marketing Campaign</h1>
+                    <p>Comprehensive SEO and social media strategy for a local business.</p>
+                </div>
+                <img src="images/mnhb.jpg" alt="Digital Marketing Campaign" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Digital Marketing</strong></div>
+                    <div><small>Channels</small><strong>Search and social media</strong></div>
+                    <div><small>Tools</small><strong>Google Analytics, SEO plugins</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>This campaign combines search engine optimisation with social media, so a local business can be found by people already looking for its services and stay visible to everyone else.</p>
+                    <h2>Goals</h2>
+                    <ul>
+                    <li>Appear in relevant local searches</li>
+                    <li>Post consistently, with one recognisable voice</li>
+                    <li>Turn visits into calls, messages and enquiries</li>
+                    <li>Know which activities are worth the money</li>
+                    </ul>
+                    <h2>How I approach it</h2>
+                    <ol>
+                    <li><strong>Audit:</strong> review the website, social pages and competitors.</li>
+                    <li><strong>Keywords:</strong> choose specific local searches the business can realistically win.</li>
+                    <li><strong>On-page SEO:</strong> improve titles, headings, content and loading speed.</li>
+                    <li><strong>Content plan:</strong> schedule useful posts around what customers ask.</li>
+                    <li><strong>Targeted ads:</strong> reach a defined audience and adjust based on results.</li>
+                    <li><strong>Reporting:</strong> use Google Analytics to see what works, then do more of it.</li>
+                    </ol>
+                    <h2>What is included</h2>
+                    <ul>
+                    <li>SEO audit and keyword list</li>
+                    <li>Optimised website pages</li>
+                    <li>Social media content calendar</li>
+                    <li>Performance reports in plain language</li>
+                    </ul>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-digital-marketing" class="blog-link page-link" data-page="service-digital-marketing">Digital Marketing service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: Digital Marketing Campaign">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#project-ecommerce-website" class="blog-link page-link" data-page="project-1"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>E-commerce Website</span></a>
+                    <a href="#project-corporate-branding" class="blog-link next-post page-link" data-page="project-3"><span><small>Next</small>Corporate Branding</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Corporate Branding -->
+    <div id="project-3-page" class="page-container blog-post-page" data-slug="project-corporate-branding" data-section="portfolio" data-title="Corporate Branding">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Corporate Branding</h1>
+                    <p>Complete brand identity design including logo and marketing materials.</p>
+                </div>
+                <img src="images/09c42a0e-ab8b-4c5e-93bd-60e5e77bb1c9.jfif" alt="Corporate Branding" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Graphic Design</strong></div>
+                    <div><small>Tools</small><strong>Adobe Photoshop, Canva</strong></div>
+                    <div><small>Used for</small><strong>Print and digital</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>A brand identity is more than a logo. This project brings the logo, colours, typography and marketing materials together so the company looks like the same business everywhere people meet it.</p>
+                    <h2>What the identity needs to do</h2>
+                    <ul>
+                    <li>Be recognisable at any size, from a phone icon to a signboard</li>
+                    <li>Suit the company and the customers it wants</li>
+                    <li>Stay consistent across print, web and social media</li>
+                    </ul>
+                    <h2>How I approach it</h2>
+                    <ol>
+                    <li><strong>Discover:</strong> learn about the business, its customers and its competitors.</li>
+                    <li><strong>Explore:</strong> sketch several logo directions.</li>
+                    <li><strong>Refine:</strong> develop the chosen direction and test it in colour, in black and white, and at small sizes.</li>
+                    <li><strong>Extend:</strong> apply the identity to marketing materials.</li>
+                    <li><strong>Deliver:</strong> provide organised files ready for print and screen.</li>
+                    </ol>
+                    <h2>What is included</h2>
+                    <ul>
+                    <li>Logo and variations</li>
+                    <li>Colour palette and typefaces</li>
+                    <li>Business card and stationery designs</li>
+                    <li>Social media and marketing templates</li>
+                    </ul>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-graphic-design" class="blog-link page-link" data-page="service-graphic-design">Graphic Design service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: Corporate Branding">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#project-digital-marketing-campaign" class="blog-link page-link" data-page="project-2"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Digital Marketing Campaign</span></a>
+                    <a href="#project-laptop-repair-service" class="blog-link next-post page-link" data-page="project-4"><span><small>Next</small>Laptop Repair Service</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Laptop Repair Service -->
+    <div id="project-4-page" class="page-container blog-post-page" data-slug="project-laptop-repair-service" data-section="portfolio" data-title="Laptop Repair Service">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Laptop Repair Service</h1>
+                    <p>Professional laptop repair and maintenance services for various models.</p>
+                </div>
+                <img src="images/hngbvc.jpg" alt="Laptop Repair Service" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Tech Repair</strong></div>
+                    <div><small>Covers</small><strong>Hardware and software</strong></div>
+                    <div><small>Devices</small><strong>Various laptop models</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>This service covers the full repair process, from working out why a laptop is misbehaving to replacing the faulty part and testing it before it goes back to its owner.</p>
+                    <h2>Problems I work on</h2>
+                    <ul>
+                    <li>Faulty keyboards and damaged screens</li>
+                    <li>Motherboard faults</li>
+                    <li>Memory and storage problems</li>
+                    <li>Overheating and dust build-up</li>
+                    <li>Slow performance, software errors and compatibility problems</li>
+                    </ul>
+                    <h2>How a repair works</h2>
+                    <ol>
+                    <li><strong>Diagnose:</strong> check the hardware and software to find the actual cause.</li>
+                    <li><strong>Explain:</strong> tell you what is wrong and what it will cost.</li>
+                    <li><strong>Repair:</strong> fix or replace the faulty component, or resolve the software issue.</li>
+                    <li><strong>Test:</strong> confirm that everything works, not only the part that was repaired.</li>
+                    <li><strong>Advise:</strong> share simple steps to stop the problem coming back.</li>
+                    </ol>
+                    <h2>Before you bring your laptop</h2>
+                    <p>Back up your files if the laptop still switches on, bring the charger, and note when the problem started. If the battery or case is swollen, switch the laptop off, unplug it and do not charge or press on it.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-tech-repair" class="blog-link page-link" data-page="service-tech-repair">Tech Repair service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: Laptop Repair Service">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#project-corporate-branding" class="blog-link page-link" data-page="project-3"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Corporate Branding</span></a>
+                    <a href="#project-portfolio-website" class="blog-link next-post page-link" data-page="project-5"><span><small>Next</small>Portfolio Website</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Portfolio Website -->
+    <div id="project-5-page" class="page-container blog-post-page" data-slug="project-portfolio-website" data-section="portfolio" data-title="Portfolio Website">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Portfolio Website</h1>
+                    <p>Custom portfolio website for a freelance photographer.</p>
+                </div>
+                <img src="images/🎓 Custom writing services for any assignment_ 🗝️ (1).jfif" alt="Portfolio Website" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Web Development</strong></div>
+                    <div><small>Type</small><strong>Photography portfolio</strong></div>
+                    <div><small>Works on</small><strong>Phone, tablet, desktop</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>A photographer's website has one main job: let the pictures speak, then make booking easy. This custom portfolio keeps the layout quiet so the photography gets the attention.</p>
+                    <h2>What the site needs to do</h2>
+                    <ul>
+                    <li>Show large images without slowing the page down</li>
+                    <li>Group work by type, such as events, portraits and products</li>
+                    <li>Make the photographer easy to contact from any page</li>
+                    </ul>
+                    <h2>How I approach it</h2>
+                    <ol>
+                    <li><strong>Select:</strong> choose a small set of the strongest images. Fewer, better photos make a bigger impression.</li>
+                    <li><strong>Design:</strong> use simple layouts, generous spacing and minimal decoration.</li>
+                    <li><strong>Build:</strong> create responsive galleries that suit both portrait and landscape images.</li>
+                    <li><strong>Optimise:</strong> compress and resize photos so they load quickly.</li>
+                    </ol>
+                    <h2>Key features</h2>
+                    <ul>
+                    <li>Responsive image galleries</li>
+                    <li>About and services sections</li>
+                    <li>Clear contact and booking details</li>
+                    <li>Image descriptions for accessibility and search</li>
+                    </ul>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-web-development" class="blog-link page-link" data-page="service-web-development">Web Development service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: Portfolio Website">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#project-laptop-repair-service" class="blog-link page-link" data-page="project-4"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Laptop Repair Service</span></a>
+                    <a href="#project-marketing-materials" class="blog-link next-post page-link" data-page="project-6"><span><small>Next</small>Marketing Materials</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Marketing Materials -->
+    <div id="project-6-page" class="page-container blog-post-page" data-slug="project-marketing-materials" data-section="portfolio" data-title="Marketing Materials">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#portfolio" class="blog-link blog-post-back page-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Marketing Materials</h1>
+                    <p>Brochures, flyers, and social media graphics for a startup.</p>
+                </div>
+                <img src="build/yttgb.jpg" alt="Marketing Materials" class="blog-post-image">
+                <div class="blog-post-content">
+                    <div class="detail-facts">
+                    <div><small>Category</small><strong>Graphic Design</strong></div>
+                    <div><small>Formats</small><strong>Print and social media</strong></div>
+                    <div><small>Tools</small><strong>Adobe Photoshop, Canva</strong></div>
+                    </div>
+                    <h2>Overview</h2>
+                    <p>A new business needs to explain itself quickly. This set of brochures, flyers and social media graphics gives a startup matching materials to hand out, post and share.</p>
+                    <h2>What the designs need to do</h2>
+                    <ul>
+                    <li>Communicate one clear message at a glance</li>
+                    <li>Look like they belong to the same brand</li>
+                    <li>Tell the reader exactly what to do next</li>
+                    </ul>
+                    <h2>How I approach it</h2>
+                    <ol>
+                    <li><strong>Message:</strong> agree on the offer, the audience and the call to action.</li>
+                    <li><strong>Layout:</strong> create a shared style for colours, type and images.</li>
+                    <li><strong>Adapt:</strong> resize the design properly for each format instead of stretching it.</li>
+                    <li><strong>Check:</strong> proofread, then prepare files for the printer and for each platform.</li>
+                    </ol>
+                    <h2>What is included</h2>
+                    <ul>
+                    <li>Brochure design</li>
+                    <li>Event and promotional flyers</li>
+                    <li>Social media post and story graphics</li>
+                    <li>Print-ready and web-ready files</li>
+                    </ul>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#service-graphic-design" class="blog-link page-link" data-page="service-graphic-design">Graphic Design service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Want something similar?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Project like: Marketing Materials">Start a Project</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#project-portfolio-website" class="blog-link page-link" data-page="project-5"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Portfolio Website</span></a>
+                    <span></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Web Development -->
+    <div id="service-web-development-page" class="page-container blog-post-page" data-slug="service-web-development" data-section="home" data-title="Web Development">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#home" class="blog-link blog-post-back page-link" data-page="home" data-target="services"><i class="fas fa-arrow-left"></i> Back to Services</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Web Development</h1>
+                    <p>Custom websites and web applications built with modern technologies.</p>
+                    <div class="service-price">From $500</div>
+                </div>
+                <img src="build/Minimalist Website Template – Clean, Bold, & Fully Responsive.jfif" alt="Web Development" class="blog-post-image">
+                <div class="blog-post-content">
+                    <h2>A website that works for your business</h2>
+                    <p>I design and build responsive websites using HTML, CSS, JavaScript and WordPress. Whether you need a simple business site, a portfolio or an online store, the aim is the same: fast, clear and easy for you to manage.</p>
+                    <h2>What I can help with</h2>
+                    <ul>
+                    <li>Business, portfolio and landing pages</li>
+                    <li>Online stores with WooCommerce</li>
+                    <li>WordPress setup and theme customisation</li>
+                    <li>Redesigning an existing website</li>
+                    <li>Speed, caching and image optimisation</li>
+                    <li>Fixing plugin, theme and compatibility problems</li>
+                    <li>Search engine basics and security updates</li>
+                    </ul>
+                    <h2>How it works</h2>
+                    <ol>
+                    <li><strong>Talk:</strong> we discuss your goals, your customers and the pages you need.</li>
+                    <li><strong>Quote:</strong> you receive a clear scope, timeline and price.</li>
+                    <li><strong>Design and build:</strong> you review progress and give feedback along the way.</li>
+                    <li><strong>Launch:</strong> I test the site on different devices, publish it and show you how to update it.</li>
+                    </ol>
+                    <h2>What to prepare</h2>
+                    <p>Your logo, any photos and text you already have, and two or three websites you like. If you don't have these yet, we can start without them.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#project-ecommerce-website" class="blog-link page-link" data-page="project-1">Project: E-commerce Website <i class="fas fa-arrow-right"></i></a>
+                    <a href="#project-portfolio-website" class="blog-link page-link" data-page="project-5">Project: Portfolio Website <i class="fas fa-arrow-right"></i></a>
+                    <a href="#post-wordpress-vs-wix" class="blog-link page-link" data-page="post-4">Article: WordPress vs Wix: Which is Better for Your Business? <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Tell me what you need and I will prepare a quote.</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Quote request: Web Development">Request a Quote</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <span></span>
+                    <a href="#service-digital-marketing" class="blog-link next-post page-link" data-page="service-digital-marketing"><span><small>Next</small>Digital Marketing</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Digital Marketing -->
+    <div id="service-digital-marketing-page" class="page-container blog-post-page" data-slug="service-digital-marketing" data-section="home" data-title="Digital Marketing">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#home" class="blog-link blog-post-back page-link" data-page="home" data-target="services"><i class="fas fa-arrow-left"></i> Back to Services</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Digital Marketing</h1>
+                    <p>SEO, social media management, and online advertising strategies.</p>
+                    <div class="service-price">From $300</div>
+                </div>
+                <img src="images/634th.jpg" alt="Digital Marketing" class="blog-post-image">
+                <div class="blog-post-content">
+                    <h2>Get found by the right people</h2>
+                    <p>Good marketing starts with knowing who you want to reach and what you want them to do. I combine search, social media and advertising, then use the data to decide what to improve.</p>
+                    <h2>What I can help with</h2>
+                    <ul>
+                    <li><strong>SEO:</strong> keyword research, on-page improvements and content</li>
+                    <li><strong>Social media:</strong> content planning, posting and page management</li>
+                    <li><strong>Advertising:</strong> targeted social and pay-per-click campaigns</li>
+                    <li><strong>Email marketing:</strong> campaigns that keep customers engaged</li>
+                    <li><strong>Analytics:</strong> tracking with Google Analytics and clear reports</li>
+                    </ul>
+                    <h2>How it works</h2>
+                    <ol>
+                    <li><strong>Review:</strong> I look at your website, social pages and competitors.</li>
+                    <li><strong>Plan:</strong> we agree on goals, channels and a budget.</li>
+                    <li><strong>Run:</strong> I create and publish the content or campaigns.</li>
+                    <li><strong>Improve:</strong> we review the results and adjust.</li>
+                    </ol>
+                    <h2>What to expect</h2>
+                    <p>Adverts can bring visitors quickly, while SEO usually takes months to build. I won't promise a guaranteed number one position, because no one honestly can.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#project-digital-marketing-campaign" class="blog-link page-link" data-page="project-2">Project: Digital Marketing Campaign <i class="fas fa-arrow-right"></i></a>
+                    <a href="#post-seo-strategies-small-businesses" class="blog-link page-link" data-page="post-2">Article: SEO Strategies for Small Businesses <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Tell me what you need and I will prepare a quote.</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Quote request: Digital Marketing">Request a Quote</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#service-web-development" class="blog-link page-link" data-page="service-web-development"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Web Development</span></a>
+                    <a href="#service-graphic-design" class="blog-link next-post page-link" data-page="service-graphic-design"><span><small>Next</small>Graphic Design</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Graphic Design -->
+    <div id="service-graphic-design-page" class="page-container blog-post-page" data-slug="service-graphic-design" data-section="home" data-title="Graphic Design">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#home" class="blog-link blog-post-back page-link" data-page="home" data-target="services"><i class="fas fa-arrow-left"></i> Back to Services</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Graphic Design</h1>
+                    <p>Creative design solutions including logos and marketing materials.</p>
+                    <div class="service-price">From $200</div>
+                </div>
+                <img src="images/Modern and elegance website UI design_ Design by….jfif" alt="Graphic Design" class="blog-post-image">
+                <div class="blog-post-content">
+                    <h2>Design that looks like your brand</h2>
+                    <p>I use Adobe Photoshop and Canva to create visuals that are attractive, consistent and easy to understand, both in print and on screen.</p>
+                    <h2>What I can help with</h2>
+                    <ul>
+                    <li>Logos and brand identity</li>
+                    <li>Flyers, posters and brochures</li>
+                    <li>Business cards and stationery</li>
+                    <li>Social media graphics and templates</li>
+                    <li>Photo editing and retouching</li>
+                    </ul>
+                    <h2>How it works</h2>
+                    <ol>
+                    <li><strong>Brief:</strong> tell me about the business, the audience and where the design will be used.</li>
+                    <li><strong>Concept:</strong> I share a first direction for your feedback.</li>
+                    <li><strong>Refine:</strong> we adjust the details together.</li>
+                    <li><strong>Deliver:</strong> you receive files prepared for print, web or social media.</li>
+                    </ol>
+                    <h2>What to prepare</h2>
+                    <p>Your final text, the sizes you need, your logo and brand colours if you have them, and a few examples of styles you like.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#project-corporate-branding" class="blog-link page-link" data-page="project-3">Project: Corporate Branding <i class="fas fa-arrow-right"></i></a>
+                    <a href="#project-marketing-materials" class="blog-link page-link" data-page="project-6">Project: Marketing Materials <i class="fas fa-arrow-right"></i></a>
+                    <a href="#post-digital-marketing-tools" class="blog-link page-link" data-page="post-5">Article: Essential Tools for Digital Marketers <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Tell me what you need and I will prepare a quote.</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Quote request: Graphic Design">Request a Quote</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#service-digital-marketing" class="blog-link page-link" data-page="service-digital-marketing"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Digital Marketing</span></a>
+                    <a href="#service-tech-repair" class="blog-link next-post page-link" data-page="service-tech-repair"><span><small>Next</small>Tech Repair</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Tech Repair -->
+    <div id="service-tech-repair-page" class="page-container blog-post-page" data-slug="service-tech-repair" data-section="home" data-title="Tech Repair">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#home" class="blog-link blog-post-back page-link" data-page="home" data-target="services"><i class="fas fa-arrow-left"></i> Back to Services</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">Tech Repair</h1>
+                    <p>Professional phone and laptop repair services with quick turnaround.</p>
+                    <div class="service-price">From $50</div>
+                </div>
+                <img src="images/hngbvc.jpg" alt="Tech Repair" class="blog-post-image">
+                <div class="blog-post-content">
+                    <h2>Phones and laptops, properly diagnosed</h2>
+                    <p>A good repair starts with finding the real cause. I troubleshoot both hardware and software, explain the problem in plain language, and then repair or replace what is needed.</p>
+                    <h2>Phone repair</h2>
+                    <ul>
+                    <li>Broken screens</li>
+                    <li>Worn or faulty batteries</li>
+                    <li>Charging problems and damaged components</li>
+                    <li>Software glitches and freezing</li>
+                    </ul>
+                    <h2>Laptop repair</h2>
+                    <ul>
+                    <li>Keyboards, memory and storage</li>
+                    <li>Motherboard faults</li>
+                    <li>Overheating and internal cleaning</li>
+                    <li>Slow performance, updates and software errors</li>
+                    </ul>
+                    <h2>How it works</h2>
+                    <ol>
+                    <li><strong>Describe:</strong> send me the device model and what is happening.</li>
+                    <li><strong>Diagnose:</strong> I inspect the device and give you a quote.</li>
+                    <li><strong>Repair:</strong> work starts once you approve the cost.</li>
+                    <li><strong>Test and return:</strong> I check the device before handing it back.</li>
+                    </ol>
+                    <blockquote><strong>Safety:</strong> if a battery is swollen, very hot or smells of chemicals, stop using the device. Do not charge, press or puncture it.</blockquote>
+                    <h2>Before you hand it over</h2>
+                    <p>Back up your data if you can, and remove your SIM and memory cards.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="related-links">
+                    <h3>Related</h3>
+                    <a href="#project-laptop-repair-service" class="blog-link page-link" data-page="project-4">Project: Laptop Repair Service <i class="fas fa-arrow-right"></i></a>
+                    <a href="#post-common-phone-repair-issues" class="blog-link page-link" data-page="post-3">Article: Common Phone Repair Issues and Solutions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="blog-post-cta">
+                    <p>Tell me what you need and I will prepare a quote.</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Quote request: Tech Repair">Request a Quote</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#service-graphic-design" class="blog-link page-link" data-page="service-graphic-design"><i class="fas fa-arrow-left"></i> <span><small>Previous</small>Graphic Design</span></a>
+                    <span></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- My Resume -->
+    <div id="resume-page" class="page-container blog-post-page" data-slug="resume" data-section="about" data-title="My Resume">
+        <div class="container">
+            <article class="blog-post-container">
+                <a href="#home" class="blog-link blog-post-back page-link" data-page="home" data-target="resume-section"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                <div class="blog-post-header">
+                    <h1 class="blog-post-title">My Resume</h1>
+                    <p>Alexander Nzioka Kathanzu | Front-End Developer & Digital Solutions Specialist</p>
+                    <a href="Alexander_Nzioka_CV_2026.pdf" class="btn" download><i class="fas fa-download"></i> Download CV (PDF)</a>
+                </div>
+                <div class="blog-post-content">
+                    <h2>Profile</h2>
+                    <p>Front-end developer and digital solutions specialist based in Nairobi, Kenya, with hands-on experience in web development, digital marketing, graphic design, photography, and phone and laptop repair. Fluent in Kiswahili and English.</p>
+                    <h2>Work Experience & Internships</h2>
+                    <h3>Web Developer</h3>
+                    <p class="resume-place">Webwise Solutions and FusionX</p>
+                    <ul>
+                    <li>Designed and built responsive, user-friendly websites for clients in various industries</li>
+                    <li>Worked with cross-functional teams to meet project deadlines</li>
+                    </ul>
+                    <h3>Digital Marketing Specialist</h3>
+                    <ul>
+                    <li>Developed SEO strategies that increased organic search traffic by 30% within six months</li>
+                    <li>Increased click-through rates by 20% through targeted social media ads</li>
+                    <li>Ran content campaigns that raised engagement by 40%</li>
+                    <li>Improved email open rates by 25% with targeted campaigns</li>
+                    </ul>
+                    <h3>Online Marketing</h3>
+                    <p class="resume-place">Sentinel</p>
+                    <ul>
+                    <li>Reduced bounce rate by 20% using Google Analytics insights</li>
+                    <li>Lowered cost per click by 15% in PPC campaigns</li>
+                    <li>Increased website conversion rate by 25%</li>
+                    </ul>
+                    <h3>Phone Repair Technician</h3>
+                    <p class="resume-place">Customer Link, Carlcare Service Kenya and Tricom</p>
+                    <ul>
+                    <li>Diagnosed and repaired hardware and software faults on a wide range of phones</li>
+                    <li>Kept organised repair and inventory records</li>
+                    </ul>
+                    <h3>Laptop Repair Technician</h3>
+                    <p class="resume-place">Tufix Phones & Laptops and Get It Fixed</p>
+                    <ul>
+                    <li>Diagnosed faults and replaced faulty laptop components</li>
+                    <li>Met or exceeded repair turnaround times</li>
+                    </ul>
+                    <h3>Graphic Designer</h3>
+                    <p class="resume-place">Freelance on Fiverr, Freelancer and Upwork</p>
+                    <ul>
+                    <li>Designed logos, marketing materials and digital graphics</li>
+                    <li>Worked with marketing teams to keep branding consistent</li>
+                    </ul>
+                    <h3>Photographer</h3>
+                    <p class="resume-place">CBD</p>
+                    <ul>
+                    <li>Photographed events, portraits and products</li>
+                    </ul>
+                    <h2>Education</h2>
+                    <ul>
+                    <li><strong>Summit Institute of Professionals</strong>, Information and Communication Technology, 2022 - 2025</li>
+                    <li><strong>Franky's Foundation</strong>, Phone and Laptop Repair, 2023</li>
+                    <li><strong>Nairobi Technical Training Institute</strong>, Electrical Engineering, 2021 (changed to ICT)</li>
+                    <li><strong>Balozi College</strong>, Computer Study, 2020</li>
+                    <li><strong>Ndithini Secondary School</strong>, 2016 - 2019</li>
+                    </ul>
+                    <h2>Online Courses (Udemy, 2023)</h2>
+                    <ul>
+                    <li>Online Marketing</li>
+                    <li>Social Media Management</li>
+                    <li>Website Development</li>
+                    </ul>
+                    <h2>Skills</h2>
+                    <ul>
+                    <li><strong>Web:</strong> HTML, CSS, JavaScript, WordPress, responsive design, SEO, speed optimisation</li>
+                    <li><strong>Marketing:</strong> SEO, social media ads, PPC, content, email, Google Analytics</li>
+                    <li><strong>Design and media:</strong> Adobe Photoshop, Canva, photography, video editing</li>
+                    <li><strong>Repair:</strong> phone and laptop diagnosis, hardware replacement, software fixes</li>
+                    <li><strong>Office:</strong> Word, Excel (pivot tables, VLOOKUP, dashboards), PowerPoint</li>
+                    </ul>
+                    <h2>Referees</h2>
+                    <p>Available on request.</p>
+                </div>
+                <div class="blog-post-footer">
+                    <div class="blog-post-cta">
+                    <p>Interested in working together?</p>
+                    <a href="#contact" class="btn page-link" data-page="contact" data-subject="Work opportunity">Contact Me</a>
+                    </div>
+                    <div class="blog-post-navigation">
+                    <a href="#about" class="blog-link page-link" data-page="about"><i class="fas fa-arrow-left"></i> More About Me</a>
+                    <a href="#portfolio" class="blog-link page-link" data-page="portfolio">View My Portfolio <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
         </div>
     </div>
 
@@ -2472,8 +3614,8 @@
                     <p>I'm always interested in new opportunities and challenges. Whether you need a website, digital marketing strategy, or technical support, I'd love to hear from you.</p>
                     
                     <div class="contact-details" style="margin-top: 30px;">
-                        <p><i class="fas fa-phone"></i> +254 746 008 802</p>
-                        <p><i class="fas fa-envelope"></i> anzioka275@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+254746008802">+254 746 008 802</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:anzioka275@gmail.com">anzioka275@gmail.com</a></p>
                         <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya 00100</p>
                     </div>
                     
@@ -2536,8 +3678,73 @@
             const navLinks = document.querySelectorAll('.nav-link');
             const pageContainers = document.querySelectorAll('.page-container');
             
-            // Set home page as active by default
-            showPage('home');
+            const siteTitle = document.title;
+            let currentPage = 'home';
+            
+            // Work out which page a link such as #blog or #post-wordpress-vs-wix points to
+            function pageFromHash(hash) {
+                const name = hash.replace('#', '');
+                const match = Array.from(pageContainers).find(page =>
+                    page.id === `${name}-page` || page.dataset.slug === name);
+                return match ? match.id.replace(/-page$/, '') : null;
+            }
+            
+            // Open a page and record it, so the browser Back button works
+            function goToPage(pageName) {
+                const page = document.getElementById(`${pageName}-page`);
+                history.replaceState({ page: currentPage, scroll: window.scrollY }, '');
+                history.pushState({ page: pageName, scroll: 0 }, '', '#' + (page.dataset.slug || pageName));
+                showPage(pageName);
+            }
+            
+            // Show the page in the address bar, or home by default
+            showPage(pageFromHash(location.hash) || 'home');
+            history.replaceState({ page: currentPage, scroll: 0 }, '');
+            
+            window.addEventListener('popstate', function(e) {
+                if (e.state && e.state.page) {
+                    showPage(e.state.page);
+                    window.scrollTo({ top: e.state.scroll || 0, behavior: 'instant' });
+                } else if (/^#(post|project|service)-/.test(location.hash)) {
+                    showPage(pageFromHash(location.hash) || 'home');
+                }
+            });
+            
+            // Links to project, service, resume and other pages
+            document.querySelectorAll('.page-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    goToPage(this.getAttribute('data-page'));
+                    
+                    // Jump to one section of the page, e.g. "Back to Services"
+                    const target = document.getElementById(this.dataset.target);
+                    if (target) {
+                        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' });
+                    }
+                    
+                    // Fill in the contact form subject
+                    if (this.dataset.subject) {
+                        document.querySelector('#contactFormPage input[placeholder="Subject"]').value = this.dataset.subject;
+                    }
+                });
+            });
+            
+            // Clicking anywhere on a blog, project or service card opens its page
+            document.querySelectorAll('.blog-card, .portfolio-item, .service-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('a')) {
+                        this.querySelector('.read-more, .page-link').click();
+                    }
+                });
+            });
+            
+            // "Read More" and previous/next links open the full blog post
+            document.querySelectorAll('.read-more').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    goToPage(`post-${this.getAttribute('data-post')}`);
+                });
+            });
             
             // Add click event to navigation links
             navLinks.forEach(link => {
@@ -2547,12 +3754,8 @@
                     // Get the target page from data attribute
                     const targetPage = this.getAttribute('data-page');
                     
-                    // Update active link
-                    navLinks.forEach(nav => nav.classList.remove('active'));
-                    this.classList.add('active');
-                    
                     // Show the target page
-                    showPage(targetPage);
+                    goToPage(targetPage);
                     
                     // Close mobile menu if open
                     document.querySelector('nav ul').classList.remove('show');
@@ -2567,10 +3770,19 @@
                 });
                 
                 // Show the requested page
-                document.getElementById(`${pageName}-page`).classList.add('active');
+                const activePage = document.getElementById(`${pageName}-page`);
+                activePage.classList.add('active');
+                currentPage = pageName;
                 
-                // Scroll to top
-                window.scrollTo(0, 0);
+                // Highlight the matching menu link (a blog post belongs to Blog, a project to Portfolio)
+                const section = activePage.dataset.section || pageName;
+                navLinks.forEach(nav => nav.classList.toggle('active', nav.getAttribute('data-page') === section));
+                
+                // Use the post title in the browser tab
+                document.title = activePage.dataset.title ? `${activePage.dataset.title} | Alexander Kathanzu` : siteTitle;
+                
+                // Jump to top
+                window.scrollTo({ top: 0, behavior: 'instant' });
                 
                 // Trigger stagger animations
                 triggerStaggerAnimations();
@@ -2706,25 +3918,6 @@
                 return isValid;
             }
             
-            // CV Download functionality
-            const downloadButtons = document.querySelectorAll('.download-cv');
-            downloadButtons.forEach(button => {
-                button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    // Create a fake PDF download
-                    const link = document.createElement('a');
-                    link.href = '#'; // In a real implementation, this would be the path to your CV file
-                    link.download = "Alexander_Kathanzu_CV.pdf";
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    
-                    // Show success message
-                    alert('Alexander_Nzioka_CV_2025_resume.docx.pdf has started!');
-                });
-            });
-            
             // Theme Toggle
             const themeToggle = document.getElementById('theme-toggle');
             themeToggle.addEventListener('click', function() {
@@ -2801,7 +3994,7 @@
             // Floating Action Button
             const contactFab = document.getElementById('contact-fab');
             contactFab.addEventListener('click', function() {
-                showPage('contact');
+                goToPage('contact');
             });
             
             // Service Calculator
